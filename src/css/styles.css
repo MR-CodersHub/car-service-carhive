@@ -3839,41 +3839,51 @@ select.form-input {
 /* ── Extra Small Mobile (max-width: 480px) ──────────────── */
 @media (max-width: 480px) {
   .wrap {
-    padding: 0 12px;
+    padding: 0 16px;
+  }
+
+  .site-header {
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    border-radius: 16px;
   }
 
   .nav {
-    padding: 12px;
+    padding: 10px 14px;
+    gap: 10px;
   }
 
   .logo {
-    font-size: 17px;
-    gap: 6px;
+    gap: 8px;
   }
 
-  .logo .dot {
-    width: 7px;
-    height: 7px;
+  .logo-img {
+    height: 28px;
+  }
+
+  .logo-brand-title {
+    font-size: 16px;
   }
 
   .navcta {
-    gap: 5px;
+    gap: 6px;
   }
 
   .nav-toggles {
-    gap: 5px;
+    gap: 6px;
   }
 
   .profile-icon,
   .toggle-btn {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
   }
 
   .profile-icon svg,
   .toggle-btn svg {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
   }
 
   .mobile-toggle {
@@ -3882,6 +3892,98 @@ select.form-input {
 
   .mobile-toggle span {
     width: 20px;
+  }
+
+  .hero-studio-inner {
+    padding: 84px 16px 24px;
+    gap: 24px;
+  }
+
+  .hero-studio-bg img {
+    object-position: center 68%;
+  }
+
+  .hero-studio-right h1 {
+    font-size: clamp(30px, 9.2vw, 40px);
+    margin-bottom: 12px;
+  }
+
+  .hero-studio-sub {
+    font-size: 10.5px;
+    line-height: 1.55;
+  }
+
+  .hero-studio-card {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  .hero-studio-card h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .hero-studio-pill {
+    width: 100%;
+  }
+
+  .sec-head {
+    margin-bottom: 28px;
+    gap: 16px;
+  }
+
+  .sec-head h2 {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+
+  .sec-head .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .spec-item {
+    padding: 22px 18px;
+  }
+
+  .spec-num {
+    font-size: 36px;
+  }
+
+  .svc-body,
+  .vtype-card,
+  .pricing-card,
+  .biz-card,
+  .testi-card {
+    padding: 20px 16px;
+  }
+
+  .cta-band {
+    padding: 56px 16px;
+    min-height: 340px;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .cta-actions .btn {
+    width: 100%;
+  }
+
+  .foot-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .foot-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .auth-card {
+    padding: 32px 20px;
   }
 }
 
@@ -5534,11 +5636,11 @@ select.form-input {
 
 @media (max-width: 480px) {
   .contact-hero {
-    padding: 80px 0 60px;
+    padding: 100px 0 48px;
   }
 
   .contact-hero-text h1 {
-    font-size: 36px;
+    font-size: 32px;
   }
 
   .contact-quick-stats {
@@ -5556,11 +5658,11 @@ select.form-input {
 
 /* ── Auth Styles ────────────────────────────────────────── */
 .auth-page {
-  min-height: 80vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 60px 20px;
+  padding: 112px 20px 48px;
 }
 
 .auth-card {
@@ -7055,10 +7157,8 @@ select {
 
 
 /* ============================================================
-   52. CAR HIVE — TYPOGRAPHY & CENTERED HEADERS
-   Quicksand leads the type system. Montserrat handles small
-   caps labels. Google Sans is the final fallback.
-   Every page heading is centred.
+   52. CAR HIVE — TYPOGRAPHY & LEFT-ALIGNED HEADERS
+   Google Sans leads the type system across the entire site.
    ============================================================ */
 
 /* ── Type system ──────────────────────────────────────────── */
@@ -7066,7 +7166,7 @@ body,
 .wrap,
 .form-input,
 .btn {
-  font-family: 'Quicksand', 'Montserrat', 'Google Sans', sans-serif;
+  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .sec-tag,
@@ -7085,7 +7185,7 @@ body,
 .perf-label,
 .pricing-toggle-btn,
 .docket-label {
-  font-family: 'Montserrat', 'Quicksand', 'Google Sans', sans-serif;
+  font-family: 'Google Sans', sans-serif;
 }
 
 /* Quicksand sits wider than a condensed face, so give the
