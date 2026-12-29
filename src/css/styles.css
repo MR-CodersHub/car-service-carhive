@@ -123,6 +123,63 @@ input, select, textarea {
   padding: 80px 0 120px;
 }
 
+.sec-pad-sm {
+  padding: 64px 0;
+}
+
+.sec-pad-md {
+  padding: 80px 0;
+}
+
+.sec-pad-lg {
+  padding: 80px 0 104px;
+}
+
+@media (max-width: 768px) {
+  .sec-pad-sm {
+    padding: 48px 0;
+  }
+  .sec-pad-md {
+    padding: 56px 0;
+  }
+  .sec-pad-lg {
+    padding: 56px 0 72px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 200;
+  background: var(--amber);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .text-amber {
   color: var(--amber);
 }
@@ -286,6 +343,16 @@ input, select, textarea {
   background: rgba(255, 255, 255, 0.78);
   border: 1px solid rgba(20, 23, 26, 0.08);
   box-shadow: 0 12px 32px rgba(20, 23, 26, 0.08);
+}
+
+.site-header.scrolled {
+  background: rgba(20, 23, 27, 0.94);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="light"] .site-header.scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 16px 40px rgba(20, 23, 26, 0.12);
 }
 
 .nav {
@@ -3226,57 +3293,6 @@ select.form-input {
   background: var(--amber-glow);
 }
 
-/* ── 37. Newsletter Section ─────────────────────────────── */
-.newsletter {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 60px;
-  text-align: center;
-}
-
-.newsletter h3 {
-  font-size: 28px;
-  margin-bottom: 12px;
-}
-
-.newsletter p {
-  color: var(--steel);
-  font-size: 15px;
-  margin-bottom: 30px;
-}
-
-.newsletter-form {
-  display: flex;
-  gap: 0;
-  max-width: 480px;
-  margin: 0 auto;
-}
-
-.newsletter-form input {
-  flex: 1;
-  padding: 14px 20px;
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-right: none;
-  color: var(--bone);
-  font-size: 14px;
-  outline: none;
-}
-
-.newsletter-form button {
-  padding: 14px 28px;
-  background: var(--amber);
-  border: 1px solid var(--amber);
-  color: #141414;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.newsletter-form button:hover {
-  background: var(--amber-dim);
-}
-
 /* ── 38. About Page Specific ────────────────────────────── */
 .about-split {
   display: grid;
@@ -5146,258 +5162,6 @@ select.form-input {
 @media (max-width: 768px) {
   .ba-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-/* ============================================================
-   45. PERFORMANCE HERO — HOME-2
-   ============================================================ */
-.perf-hero {
-  position: relative;
-  overflow: hidden;
-  padding-bottom: 0;
-  border-bottom: 1px solid var(--line);
-}
-
-/* Force perf-hero text to stay white & high-contrast in light mode (home-2.html) */
-[data-theme="light"] .perf-hero,
-[data-theme="light"] .perf-hero-title {
-  color: #ffffff;
-}
-
-[data-theme="light"] .perf-hero .perf-hero-sub {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-[data-theme="light"] .perf-hero .btn-ghost,
-[data-theme="light"] .perf-hero .btn:not(.btn-solid) {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-[data-theme="light"] .perf-hero .btn-ghost:hover,
-[data-theme="light"] .perf-hero .btn:not(.btn-solid):hover {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: #141414;
-}
-
-/* Subtle grid overlay */
-.perf-hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 60px 60px;
-  opacity: 0.25;
-  pointer-events: none;
-}
-
-.perf-hero-inner {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 40px;
-  padding-top: 100px;
-  padding-bottom: 60px;
-}
-
-.perf-hero-content {
-  padding-right: 40px;
-}
-
-.perf-hero-title {
-  font-size: clamp(20px, 4vw, 66px);
-  line-height: 1.05;
-  margin-top: 16px;
-  margin-bottom: 24px;
-  color: #ffffff;
-}
-
-.perf-hero-title em {
-  font-style: normal;
-  color: var(--amber);
-}
-
-.perf-hero-sub {
-  max-width: 480px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 16px;
-  line-height: 1.65;
-  margin-bottom: 36px;
-}
-
-/* ── Gauge ─────────────────────────────────────────────── */
-.perf-gauge-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-}
-
-.perf-gauge {
-  width: 100%;
-  max-width: 360px;
-  filter: drop-shadow(0 0 40px rgba(233, 79, 55, 0.2));
-}
-
-.perf-arc {
-  stroke-dasharray: 754;
-  stroke-dashoffset: 210;
-  animation: perfArcDraw 1.8s ease-out forwards;
-}
-
-.perf-needle {
-  transform-origin: 200px 200px;
-  transform: rotate(-50deg);
-  animation: perfNeedleSweep 2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-}
-
-@keyframes perfArcDraw {
-  from { stroke-dashoffset: 754; }
-  to   { stroke-dashoffset: 210; }
-}
-
-@keyframes perfNeedleSweep {
-  from { transform: rotate(-130deg); }
-  to   { transform: rotate(38deg); }
-}
-
-.perf-gauge-readout {
-  display: flex;
-  gap: 32px;
-}
-
-.perf-readout-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.perf-readout-val {
-  font-family: 'Quicksand', 'Montserrat', sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--bone);
-  line-height: 1;
-}
-
-.perf-readout-label {
-  font-family: 'Montserrat', 'Quicksand', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--steel);
-}
-
-/* ── Metrics Strip ─────────────────────────────────────── */
-.perf-metrics-strip {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
-  background: var(--panel);
-}
-
-.perf-metric {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 28px 16px;
-  border-right: 1px solid var(--line);
-}
-
-.perf-metric:last-child {
-  border-right: none;
-}
-
-.perf-metric-val {
-  font-family: 'Quicksand', 'Montserrat', sans-serif;
-  font-size: 32px;
-  font-weight: 800;
-  color: var(--amber);
-  line-height: 1;
-}
-
-.perf-metric-label {
-  font-family: 'Montserrat', 'Quicksand', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--steel);
-  text-transform: uppercase;
-}
-
-/* ── Responsive ────────────────────────────────────────── */
-@media (max-width: 960px) {
-  .perf-hero-inner {
-    grid-template-columns: 1fr;
-    padding-top: 80px;
-  }
-
-  .perf-hero-content {
-    padding-right: 0;
-    text-align: center;
-  }
-
-  .perf-hero-sub {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-actions {
-    justify-content: center;
-  }
-
-  .perf-gauge-wrap {
-    order: -1;
-  }
-
-  .perf-gauge {
-    max-width: 280px;
-  }
-
-  .perf-gauge-readout {
-    gap: 24px;
-  }
-}
-
-@media (max-width: 640px) {
-  .perf-hero-title {
-    font-size: clamp(34px, 9vw, 52px);
-  }
-
-  .perf-metrics-strip {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .perf-metric:nth-child(2) {
-    border-right: none;
-  }
-
-  .perf-metric:nth-child(1),
-  .perf-metric:nth-child(2) {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .perf-gauge {
-    max-width: 240px;
-  }
-
-  .perf-readout-val {
-    font-size: 22px;
-  }
-
-  .perf-gauge-readout {
-    gap: 16px;
-  }
-
-  .perf-metric-val {
-    font-size: 26px;
   }
 }
 

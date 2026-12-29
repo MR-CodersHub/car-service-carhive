@@ -53,7 +53,7 @@
       '<button class="toggle-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">' + themeSvg + '</button>' +
       '</div>' +
       '<div class="profile-dropdown">' +
-      '<button class="profile-icon" id="profileToggle" aria-label="Account menu">' +
+      '<button class="profile-icon" id="profileToggle" aria-label="Account menu" aria-expanded="false" aria-controls="profileDropdown">' +
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' +
       '</button>' +
       '<div class="dropdown-menu" id="profileDropdown">' +
@@ -64,7 +64,7 @@
       '<a href="' + basePath + 'auth/admin/admin-dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Admin Dashboard</a>' +
       '</div>' +
       '</div>' +
-      '<button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>' +
+      '<button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>' +
       '</div>' +
       '</div>' +
       '</header>';
@@ -84,6 +84,14 @@
       existingHeader.outerHTML = headerHTML;
     } else {
       document.body.insertAdjacentHTML('afterbegin', headerHTML);
+    }
+
+    if (!document.querySelector('.skip-link')) {
+      var targetEl = document.getElementById('main-content') || document.querySelector('main, section');
+      if (targetEl) {
+        if (!targetEl.id) targetEl.id = 'main-content';
+        document.body.insertAdjacentHTML('afterbegin', '<a href="#' + targetEl.id + '" class="skip-link">Skip to main content</a>');
+      }
     }
 
     if (existingMobile) {
@@ -107,19 +115,23 @@
     if (profileToggle && profileDropdown) {
       profileToggle.addEventListener('click', function (e) {
         e.stopPropagation();
-        profileDropdown.classList.toggle('active');
+        var isOpen = profileDropdown.classList.toggle('active');
+        profileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       });
       document.addEventListener('click', function (e) {
         if (!profileDropdown.contains(e.target) && !profileToggle.contains(e.target)) {
           profileDropdown.classList.remove('active');
+          profileToggle.setAttribute('aria-expanded', 'false');
         }
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           profileDropdown.classList.remove('active');
-          var mobileMenu = document.getElementById('mobileMenu');
-          if (mobileMenu) mobileMenu.classList.remove('active');
-          document.body.style.overflow = '';
+          profileToggle.setAttribute('aria-expanded', 'false');
+          var mobileMenuEl = document.getElementById('mobileMenu');
+          if (mobileMenuEl && mobileMenuEl.classList.contains('active')) {
+            closeMobile(true);
+          }
         }
       });
     }
@@ -130,21 +142,36 @@
     if (mobileToggle && mobileMenu) {
       mobileToggle.addEventListener('click', function () {
         mobileMenu.classList.add('active');
+        mobileToggle.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
+        if (mobileClose) mobileClose.focus();
       });
       if (mobileClose) {
-        mobileClose.addEventListener('click', closeMobile);
+        mobileClose.addEventListener('click', function () { closeMobile(true); });
       }
       mobileMenu.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', closeMobile);
+        link.addEventListener('click', function () { closeMobile(false); });
       });
     }
 
-    function closeMobile() {
+    function closeMobile(restoreFocus) {
       if (mobileMenu) {
         mobileMenu.classList.remove('active');
         document.body.style.overflow = '';
+        if (mobileToggle) {
+          mobileToggle.setAttribute('aria-expanded', 'false');
+          if (restoreFocus) mobileToggle.focus();
+        }
       }
+    }
+
+    var siteHeader = document.querySelector('header.site-header');
+    if (siteHeader) {
+      var onScroll = function () {
+        siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     }
 
     var currentPage = window.location.pathname.split('/').pop() || 'index.html';
@@ -152,12 +179,12 @@
     document.querySelectorAll('.navlinks a').forEach(function (link) {
       var href = link.getAttribute('href') || '';
       var linkFile = href.split('/').pop();
-      if (linkFile === currentPage) {
+      var isMatch = (linkFile === currentPage) ||
+        (currentPage.indexOf('blog') !== -1 && linkFile.indexOf('blog') !== -1) ||
+        (currentPage.indexOf('service') !== -1 && linkFile.indexOf('services') !== -1);
+      if (isMatch) {
         link.classList.add('active');
-      } else if (currentPage.indexOf('blog') !== -1 && linkFile.indexOf('blog') !== -1) {
-        link.classList.add('active');
-      } else if (currentPage.indexOf('service') !== -1 && linkFile.indexOf('services') !== -1) {
-        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
       }
     });
   }
