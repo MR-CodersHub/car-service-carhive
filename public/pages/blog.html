@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automotive Knowledge Hub &amp; Insights — CAR HIVE</title>
+    <link rel="icon" href="../../assets/img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../src/css/styles.css">
+</head>
+<body>
+
+<main>
+
+    <!-- Hero Mini with Consistent Height, Media & Breadcrumb above Sec-Tag -->
+    <section class="hero-mini">
+        <div class="hero-media">
+            <img src="../../assets/img/computer.jpg" alt="Automotive diagnostic knowledge hub">
+        </div>
+        <div class="wrap">
+            <nav class="breadcrumb">
+                <a href="../../index.html">Home</a>
+                <span class="sep">/</span>
+                <span>Knowledge Hub &amp; Blog</span>
+            </nav>
+            <span class="sec-tag">KNOWLEDGE HUB</span>
+            <h1>Automotive Insights &amp; Maintenance Guides</h1>
+            <p>Expert automotive battery knowledge written by certified technicians — AGM breakdowns, seasonal checklists, diagnostic tips, and proactive battery advice.</p>
+        </div>
+    </section>
+
+    <!-- Search & Filters Container -->
+    <section class="sec-diff-tint" style="padding: 40px 0 30px;">
+        <div class="wrap">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
+                
+                <!-- Filter Buttons matching data.js categories -->
+                <div class="filter-buttons" style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="filter-btn active" data-filter="all">All Articles</button>
+                    <button class="filter-btn" data-filter="Battery Care">Battery Care</button>
+                    <button class="filter-btn" data-filter="Seasonal">Seasonal Care</button>
+                    <button class="filter-btn" data-filter="How-To">How-To Guides</button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="blog-search-bar" style="width: 320px; max-width: 100%;">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="blogSearch" placeholder="Search technical guides..." autocomplete="off">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="blog-grid-section" style="padding: 0 0 100px;">
+        <div class="wrap">
+            <div id="blogGrid" class="blog-grid"></div>
+            <div class="blog-empty" id="blogEmpty" style="display:none; text-align:center; padding: 60px 0; color: var(--steel);">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <h3 style="margin-top:16px; font-size:22px; color:var(--bone);">No articles found</h3>
+                <p>Try adjusting your search query or category filter.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" style="margin:0;border-top:1px solid var(--line);">
+        <div class="wrap" style="text-align:center;">
+            <h3>Stay Updated with Master Tech Advice</h3>
+            <p>Get quarterly car care checklists, technical service alerts, and exclusive maintenance offers.</p>
+            <form class="newsletter-form" data-type="newsletter">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn btn-solid">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<script src="../../src/js/theme.js"></script>
+<script src="../../src/js/data.js"></script>
+<script src="../../src/js/blog.js"></script>
+<script src="../../src/js/navbar.js"></script>
+<script src="../../src/js/footer.js"></script>
+<script src="../../src/js/main.js"></script>
+</body>
+</html>
