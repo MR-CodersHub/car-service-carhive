@@ -46,6 +46,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -54,6 +55,7 @@ body {
   font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 16px;
   line-height: 1.5;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -628,10 +630,11 @@ input, select, textarea {
 }
 
 .mobile-menu a {
-  font-family: 'Quicksand', 'Montserrat', sans-serif;
-  font-size: 32px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 28px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -0.02em;
   color: var(--bone);
   transition: color 0.2s;
 }
@@ -1099,15 +1102,15 @@ input, select, textarea {
 
 @media (max-width: 960px) {
   .hero-studio {
-    min-height: 620px;
+    min-height: 580px;
   }
   .hero-studio-inner {
     padding: 96px 24px 32px;
-    gap: 40px;
+    gap: 36px;
   }
   .hero-studio-top {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
   }
   .hero-studio-left {
     flex-direction: row;
@@ -1115,12 +1118,42 @@ input, select, textarea {
     gap: 16px;
   }
   .hero-studio-bottom {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
   }
   .hero-studio-card {
     width: 100%;
-    max-width: 340px;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-studio {
+    min-height: auto;
+  }
+  .hero-studio-bg::after {
+    background: linear-gradient(180deg, rgba(242, 244, 247, 0.78) 0%, rgba(242, 244, 247, 0.32) 48%, rgba(242, 244, 247, 0.14) 100%);
+  }
+  [data-theme="dark"] .hero-studio-bg::after {
+    background: linear-gradient(180deg, rgba(18, 20, 23, 0.84) 0%, rgba(18, 20, 23, 0.45) 55%, rgba(18, 20, 23, 0.72) 100%);
+  }
+  .hero-studio-inner {
+    padding: 92px 20px 28px;
+    gap: 32px;
+  }
+  .hero-studio-right h1 {
+    font-size: clamp(34px, 9.5vw, 46px);
+    margin-bottom: 14px;
+  }
+  .hero-studio-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .hero-studio-card {
+    max-width: 100%;
+    padding: 22px 20px;
   }
   .hero-studio-stamp {
     align-self: flex-end;
@@ -2593,11 +2626,11 @@ select.form-input {
 
 /* ── 32. Auth Pages ─────────────────────────────────────── */
 .auth-page {
-  min-height: calc(100vh - 80px);
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 60px 20px;
+  padding: 120px 20px 60px;
 }
 
 .auth-card {
@@ -2605,6 +2638,7 @@ select.form-input {
   max-width: 440px;
   background: var(--panel);
   border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
   padding: 48px 40px;
 }
 
@@ -3425,16 +3459,17 @@ select.form-input {
   gap: 10px;
   align-items: center;
   margin-bottom: 20px;
-  font-family: 'Montserrat', 'Quicksand', sans-serif;
+  font-family: 'Google Sans', sans-serif;
   font-size: 11.5px;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--steel);
 }
 
 .breadcrumb a {
   color: var(--amber);
-  font-weight: 600;
+  font-weight: 500;
   transition: color 0.2s;
   text-decoration: none;
 }
@@ -3451,19 +3486,19 @@ select.form-input {
 
 .breadcrumb span:last-child {
   color: var(--bone);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 [data-theme="light"] .breadcrumb {
-  color: #697075;
+  color: #5e6570;
 }
 
 [data-theme="light"] .breadcrumb span:last-child {
-  color: #2b2e30;
+  color: #14171a;
 }
 
 [data-theme="light"] .breadcrumb a {
-  color: var(--amber-dim);
+  color: var(--amber);
 }
 
 /* ============================================================
@@ -3560,8 +3595,8 @@ select.form-input {
   }
 }
 
-/* ── Mobile (max-width: 768px) ──────────────────────────── */
-@media (max-width: 768px) {
+/* ── Tablet & Small Desktop Nav (max-width: 960px) ──────── */
+@media (max-width: 960px) {
   .navlinks,
   .nav-book-btn {
     display: none;
@@ -3570,13 +3605,21 @@ select.form-input {
   .mobile-toggle {
     display: flex;
   }
+}
 
+/* ── Mobile (max-width: 768px) ──────────────────────────── */
+@media (max-width: 768px) {
   .wrap {
     padding: 0 20px;
   }
 
+  .sec-head {
+    margin-bottom: 36px;
+    gap: 20px;
+  }
+
   .nav {
-    padding: 16px 20px;
+    padding: 10px 16px;
   }
 
   .hero-inner {
@@ -5457,8 +5500,8 @@ select.form-input {
 .contact-hero {
   position: relative;
   overflow: hidden;
-  padding: 80px 0;
-  min-height: 400px;
+  padding: 132px 0 72px;
+  min-height: 420px;
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--line);
@@ -5483,20 +5526,20 @@ select.form-input {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, rgba(20, 22, 24, 0.94) 25%, rgba(20, 22, 24, 0.72) 65%, rgba(20, 22, 24, 0.90) 100%);
+  background: linear-gradient(110deg, rgba(18, 20, 23, 0.94) 25%, rgba(18, 20, 23, 0.72) 65%, rgba(18, 20, 23, 0.90) 100%);
 }
 
 [data-theme="light"] .contact-hero {
-  background: #edeede;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: #f2f4f7;
+  border-bottom: 1px solid #dde1e8;
 }
 
 [data-theme="light"] .contact-hero .hero-media img {
-  filter: brightness(0.9) contrast(1.05);
+  filter: brightness(0.95) contrast(1.04);
 }
 
 [data-theme="light"] .contact-hero .hero-media::after {
-  background: linear-gradient(110deg, rgba(246, 247, 235, 0.96) 25%, rgba(246, 247, 235, 0.82) 65%, rgba(246, 247, 235, 0.95) 100%);
+  background: linear-gradient(110deg, rgba(242, 244, 247, 0.96) 25%, rgba(242, 244, 247, 0.84) 65%, rgba(242, 244, 247, 0.94) 100%);
 }
 
 .contact-hero .contact-hero-inner {
@@ -5506,11 +5549,11 @@ select.form-input {
 }
 
 [data-theme="light"] .contact-hero h1 {
-  color: #1a1c1e !important;
+  color: #111315 !important;
 }
 
 [data-theme="light"] .contact-hero p {
-  color: #393e41 !important;
+  color: #5e6570 !important;
 }
 
 .contact-hero-inner {
@@ -5521,10 +5564,13 @@ select.form-input {
 }
 
 .contact-hero-text h1 {
-  font-size: clamp(40px, 5.5vw, 72px);
-  line-height: 1.05;
-  margin-top: 16px;
-  margin-bottom: 20px;
+  font-family: 'Google Sans', sans-serif;
+  font-size: clamp(36px, 4.8vw, 60px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin-top: 12px;
+  margin-bottom: 18px;
 }
 
 .contact-hero-text h1 em {
@@ -5845,8 +5891,8 @@ select.form-input {
 .hero-mini {
   position: relative;
   overflow: hidden;
-  padding: 60px 0;
-  min-height: 380px;
+  padding: 132px 0 64px;
+  min-height: 360px;
   display: flex;
   align-items: center;
   background: linear-gradient(180deg, var(--panel-2) 0%, var(--ink) 100%);
@@ -5873,20 +5919,20 @@ select.form-input {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, rgba(20, 22, 24, 0.94) 20%, rgba(20, 22, 24, 0.74) 60%, rgba(20, 22, 24, 0.90) 100%);
+  background: linear-gradient(110deg, rgba(18, 20, 23, 0.94) 20%, rgba(18, 20, 23, 0.74) 60%, rgba(18, 20, 23, 0.90) 100%);
 }
 
 [data-theme="light"] .hero-mini {
-  background: #edeede;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: #f2f4f7;
+  border-bottom: 1px solid #dde1e8;
 }
 
 [data-theme="light"] .hero-mini .hero-media img {
-  filter: brightness(0.9) contrast(1.05);
+  filter: brightness(0.95) contrast(1.04);
 }
 
 [data-theme="light"] .hero-mini .hero-media::after {
-  background: linear-gradient(110deg, rgba(246, 247, 235, 0.96) 20%, rgba(246, 247, 235, 0.82) 60%, rgba(246, 247, 235, 0.95) 100%);
+  background: linear-gradient(110deg, rgba(242, 244, 247, 0.96) 20%, rgba(242, 244, 247, 0.84) 60%, rgba(242, 244, 247, 0.94) 100%);
 }
 
 .hero-mini .wrap {
@@ -5904,33 +5950,38 @@ select.form-input {
 }
 
 .hero-mini h1 {
-  font-size: clamp(32px, 4.5vw, 52px) !important;
+  font-family: 'Google Sans', sans-serif;
+  font-size: clamp(32px, 4.4vw, 52px) !important;
   margin-top: 0;
   margin-bottom: 16px;
-  line-height: 1.05;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   color: var(--bone);
-  font-weight: 800;
+  font-weight: 500;
 }
 
 [data-theme="light"] .hero-mini h1 {
-  color: #1a1c1e !important;
+  color: #111315 !important;
 }
 
 .hero-mini p {
   color: var(--steel);
-  font-size: 17px !important;
+  font-size: 16px !important;
   line-height: 1.65;
-  max-width: 760px;
+  max-width: 720px;
 }
 
 [data-theme="light"] .hero-mini p {
-  color: #393e41 !important;
+  color: #5e6570 !important;
 }
 
 @media (max-width: 768px) {
   .hero-mini {
     min-height: 300px;
-    padding: 50px 0;
+    padding: 112px 0 48px;
+  }
+  .contact-hero {
+    padding: 112px 0 52px;
   }
 }
 

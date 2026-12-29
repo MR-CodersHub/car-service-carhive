@@ -71,11 +71,13 @@
 
     var mobileHTML =
       '<div class="mobile-menu" id="mobileMenu">' +
+      '<button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>' +
       '<a href="' + basePath + 'index.html">Home</a>' +
       '<a href="' + basePath + 'public/pages/about.html">About</a>' +
       '<a href="' + basePath + 'public/pages/services.html">Services</a>' +
       '<a href="' + basePath + 'public/pages/blog.html">Blog</a>' +
       '<a href="' + basePath + 'public/pages/contact.html">Contact</a>' +
+      '<a href="' + basePath + 'public/pages/booking.html" class="btn btn-solid" style="margin-top:12px;">Book a Visit</a>' +
       '</div>';
 
     if (existingHeader) {
